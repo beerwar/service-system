@@ -48,7 +48,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Record | Service Information System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+    <link rel="stylesheet" href="css/style.css?v=bootstrap-20261209">
     <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -83,33 +84,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
                 <input type="hidden" name="id" value="<?= e($id) ?>">
                 <p>
-                    <label for="service_name">Service Name</label><br>
-                    <input id="service_name" name="service_name" type="text" maxlength="100" required
+                    <label class="form-label" for="service_name">Service Name</label>
+                    <input class="form-control" id="service_name" name="service_name" type="text" maxlength="100" required
                         value="<?= e($values['service_name']) ?>">
                 </p>
 
                 <p>
-                    <label for="category">Category</label><br>
-                    <input id="category" name="category" type="text" maxlength="50" required
+                    <label class="form-label" for="category">Category</label>
+                    <input class="form-control" id="category" name="category" type="text" maxlength="50" required
                         value="<?= e($values['category']) ?>">
                 </p>
 
                 <p>
-                    <label for="fee">Fee</label><br>
-                    <input id="fee" name="fee" type="number" min="0" max="99999999.99" step="0.01" required
+                    <label class="form-label" for="fee">Fee</label>
+                    <input class="form-control" id="fee" name="fee" type="number" min="0" max="99999999.99" step="0.01" required
                         value="<?= e($values['fee']) ?>">
                 </p>
 
                 <p>
-                    <label for="available_slots">Available Slots</label><br>
-                    <input id="available_slots" name="available_slots" type="number" min="0" max="2147483647" step="1" required
+                    <label class="form-label" for="available_slots">Available Slots</label>
+                    <input class="form-control" id="available_slots" name="available_slots" type="number" min="0" max="2147483647" step="1" required
                         value="<?= e($values['available_slots']) ?>">
                 </p>
 
-                <button type="submit">Save Changes</button>
+                <button class="btn" type="submit">Save Changes</button>
             </form>
 
-            <p><a href="index.php">Cancel</a></p>
+            <p><a class="btn btn-outline-secondary" href="index.php">Cancel</a></p>
         </div>
         <details class="switcher">
             <summary>Switch case study</summary>
