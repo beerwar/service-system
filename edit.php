@@ -37,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $values['id'] = $id;
         $stmt = $pdo->prepare('UPDATE services SET service_name = :service_name, category = :category, fee = :fee, available_slots = :available_slots WHERE id = :id');
         $stmt->execute($values);
+        $_SESSION['notice'] = 'Record updated.';
         redirectToList();
     }
 }
@@ -47,48 +48,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Record | Service Information System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
 </head>
 <body>
-    <h1>Edit Record</h1>
+    <header class="topbar">
+        <div class="shell">
+            <a class="brand" href="https://2450121.techxp.me/"><span>AB.</span> Web Systems Archive</a>
+            <nav aria-label="System navigation">
+                <a href="https://2450121.techxp.me/#case-studies">All case studies</a>
+                <a href="index.php">Records</a>
+                <a href="create.php">Add record</a>
+            </nav>
+        </div>
+    </header>
 
-    <?php if ($errors): ?>
-        <ul>
-            <?php foreach ($errors as $error): ?>
-                <li><?= e($error) ?></li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
+    <main class="shell">
+        <p class="eyebrow">Service Information System</p>
+        <div class="page-heading">
+            <h1>Edit Record</h1>
+        </div>
+        <div class="form-panel">
 
-    <form method="post" action="edit.php">
-        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
-        <input type="hidden" name="id" value="<?= e($id) ?>">
-        <p>
-            <label for="service_name">Service Name</label><br>
-            <input id="service_name" name="service_name" type="text" maxlength="100" required
-                value="<?= e($values['service_name']) ?>">
-        </p>
+            <?php if ($errors): ?>
+                <ul class="errors" role="alert">
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= e($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
 
-        <p>
-            <label for="category">Category</label><br>
-            <input id="category" name="category" type="text" maxlength="50" required
-                value="<?= e($values['category']) ?>">
-        </p>
+            <p class="hint">Enter a nonnegative fee with up to two decimals and a whole-number slot count.</p>
+            <form method="post" action="edit.php">
+                <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+                <input type="hidden" name="id" value="<?= e($id) ?>">
+                <p>
+                    <label for="service_name">Service Name</label><br>
+                    <input id="service_name" name="service_name" type="text" maxlength="100" required
+                        value="<?= e($values['service_name']) ?>">
+                </p>
 
-        <p>
-            <label for="fee">Fee</label><br>
-            <input id="fee" name="fee" type="number" min="0" max="99999999.99" step="0.01" required
-                value="<?= e($values['fee']) ?>">
-        </p>
+                <p>
+                    <label for="category">Category</label><br>
+                    <input id="category" name="category" type="text" maxlength="50" required
+                        value="<?= e($values['category']) ?>">
+                </p>
 
-        <p>
-            <label for="available_slots">Available Slots</label><br>
-            <input id="available_slots" name="available_slots" type="number" min="0" max="2147483647" step="1" required
-                value="<?= e($values['available_slots']) ?>">
-        </p>
+                <p>
+                    <label for="fee">Fee</label><br>
+                    <input id="fee" name="fee" type="number" min="0" max="99999999.99" step="0.01" required
+                        value="<?= e($values['fee']) ?>">
+                </p>
 
-        <button type="submit">Save Changes</button>
-    </form>
+                <p>
+                    <label for="available_slots">Available Slots</label><br>
+                    <input id="available_slots" name="available_slots" type="number" min="0" max="2147483647" step="1" required
+                        value="<?= e($values['available_slots']) ?>">
+                </p>
 
-    <p><a href="index.php">Cancel</a></p>
+                <button type="submit">Save Changes</button>
+            </form>
+
+            <p><a href="index.php">Cancel</a></p>
+        </div>
+        <details class="switcher">
+            <summary>Switch case study</summary>
+            <ul>
+                <li><a href="https://2450121.techxp.me/case-studies/equipment-system/index.php">Equipment</a></li>
+                <li><a href="https://2450121.techxp.me/case-studies/activity-registration-system/index.php">Activities</a></li>
+                <li><a href="https://2450121.techxp.me/case-studies/employee-system/index.php">Employees</a></li>
+                <li><a href="https://2450121.techxp.me/case-studies/vehicle-rental-system/index.php">Vehicle rentals</a></li>
+                <li><span aria-current="page">Services</span></li>
+            </ul>
+        </details>
+    </main>
+
+    <footer>
+        <div class="shell">Coursework demo &middot; <a href="https://2450121.techxp.me/">Back to compilation</a></div>
+    </footer>
 </body>
 </html>
